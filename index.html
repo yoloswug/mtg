@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐸 MTG — yoloswug</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --swamp:           #0d1410;
+    --moss:            #1b2419;
+    --panel:           #15201a;
+    --ink:             #ddd5be;
+    --parchment:       #ebd9a8;
+    --moss-bright:     #97b35c;
+    --frog:            #4f7c2d;
+    --amethyst:        #6b3f88;
+    --amethyst-bright: #a87cc9;
+    --bone:            #d8cba8;
+    --rust:            #b06a3a;
+    --gold:            #d4a84b;
+    --rule:            rgba(235, 217, 168, 0.18);
+    --rule-strong:     rgba(235, 217, 168, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--ink);
+    background: #050c0e;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 0%,   rgba(107, 63, 136, 0.28) 0%, transparent 55%),
+      radial-gradient(ellipse 75% 60% at 90% 15%,  rgba(30,  75, 80,  0.32) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 60% at 50% 95%,  rgba(55, 100, 70,  0.28) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 45% at 15% 70%,  rgba(79, 124, 45,  0.18) 0%, transparent 55%),
+      linear-gradient(175deg, #0a1e24 0%, #0b2028 30%, #0d1c19 60%, #0a1812 100%);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%234f7c2d' stroke-opacity='0.35'%3E%3Cpath d='M60,70 A55,48 0 1 1 60,71 Z M60,70 L115,60' stroke-width='1.2'/%3E%3Cpath d='M330,260 A70,60 0 1 1 330,261 Z M330,260 L400,245' stroke-width='1.2'/%3E%3Cpath d='M190,350 A45,40 0 1 1 190,351 Z' stroke-width='1.1'/%3E%3Cellipse cx='270' cy='110' rx='30' ry='6' stroke='%236b3f88' stroke-opacity='0.22'/%3E%3Cellipse cx='100' cy='220' rx='24' ry='5' stroke='%23a87cc9' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+    mix-blend-mode: screen;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 28px 60px;
+  }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 11px;
+    color: var(--amethyst-bright);
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #97b35c 0%, #a87cc9 55%, #d4a84b 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 10px rgba(151,179,92,.25));
+    margin-bottom: 10px;
+  }
+  h1 .emoji {
+    -webkit-text-fill-color: initial;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    display: inline-block;
+    filter: drop-shadow(0 2px 6px rgba(79,124,45,.5));
+    margin-right: 8px;
+  }
+  .subtitle {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--bone);
+    opacity: 0.7;
+    max-width: 560px;
+    margin: 0 0 56px;
+    line-height: 1.6;
+  }
+
+  h2 {
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--moss-bright);
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  h2::before {
+    content: ""; width: 24px; height: 1px;
+    background: var(--moss-bright);
+  }
+
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-bottom: 48px;
+  }
+  .deck-card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 22px 24px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .deck-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--moss-bright), var(--amethyst));
+  }
+  .deck-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--moss-bright);
+    box-shadow: 0 10px 30px rgba(151,179,92,0.18);
+  }
+  .deck-name {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--parchment);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+  .deck-tagline {
+    font-style: italic;
+    color: var(--bone);
+    opacity: 0.75;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .deck-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .deck-pip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: rgba(235,217,168,0.08);
+    color: var(--bone);
+    border: 1px solid var(--rule);
+    letter-spacing: 0.05em;
+  }
+  .deck-pip.colors { background: linear-gradient(135deg, var(--moss-bright), var(--amethyst-bright)); color: var(--swamp); border-color: transparent; }
+
+  .empty-row {
+    background: rgba(29, 42, 34, 0.5);
+    border: 1px dashed var(--rule);
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    font-style: italic;
+    color: var(--bone);
+    opacity: 0.55;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--rule);
+    font-style: italic;
+    color: var(--amethyst-bright);
+    font-size: 14px;
+    text-align: center;
+  }
+  footer .glyph { color: var(--moss-bright); font-style: normal; margin: 0 8px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <p class="eyebrow">A Codex of Command Zones</p>
+    <h1><span class="emoji">🐸</span>MTG</h1>
+    <p class="subtitle">A personal archive of Commander decks, one URL per pile. Each page is a full command center — decklist, combat card, combo codex, game log, and stats.</p>
+
+    <h2>Featured <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--bone);opacity:0.55;text-transform:none;">pinned to root</span></h2>
+    <div class="deck-grid">
+      <a class="deck-card" href="glarb/">
+        <div class="deck-name">Glarb, Calamity's Augur</div>
+        <div class="deck-tagline">Surveil Is a Load-Bearing Mechanic.</div>
+        <div class="deck-meta">
+          <span class="deck-pip colors">{B}{G}{U}</span>
+          <span class="deck-pip">cEDH</span>
+          <span class="deck-pip">Hulk Pile</span>
+        </div>
+      </a>
+    </div>
+
+    <h2>Other Decks <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--bone);opacity:0.55;text-transform:none;">/decks/</span></h2>
+    <div class="empty-row">
+      No decks here yet. New decks land at <code style="font-family:'JetBrains Mono',monospace;color:var(--moss-bright);background:rgba(151,179,92,0.1);padding:2px 6px;border-radius:3px;">/decks/&lt;name&gt;/</code>.
+    </div>
+
+    <footer>
+      "You may look at the top card of your library any time."
+      <span class="glyph">✦</span>
+      Use this. <em>Always.</em>
+    </footer>
+
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

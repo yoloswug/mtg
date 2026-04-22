@@ -1,0 +1,13 @@
+{
+  "name": "MTG — Glarb cEDH",
+  "short_name": "Glarb",
+  "description": "cEDH command center for the Glarb, Calamity's Augur Sultai Hulk-Pile deck.",
+  "start_url": "/mtg/glarb/",
+  "scope": "/mtg/",
+  "display": "standalone",
+  "background_color": "#0d1c19",
+  "theme_color": "#4f7c2d",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
